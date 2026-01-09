@@ -1,0 +1,20 @@
+binary_sensor:
+# Motion sensor      
+  - platform: gpio
+    id: ${r_n}_motion
+    pin: ${ms_pin}
+    name: '${friendly_name} Motion Sensor'
+    device_class: motion
+    on_press:
+        - if:
+            condition:
+              and:
+                - switch.is_on: ${r_n}_control_switch
+                - switch.is_off: ${r_n}_relay1
+                - switch.is_off: ${r_n}_relay2
+            then:
+              - delay: 10ms
+              - switch.turn_on: ${r_n}_relay1
+              - delay: ${delay1}
+              - switch.turn_off: ${r_n}_relay1
+              - delay: 10s

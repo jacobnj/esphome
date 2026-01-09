@@ -1,0 +1,24 @@
+substitutions:
+  devicename: kitchen
+  friendly_name: Kitchen
+  r_n: kit
+  room_name_1: Kitchen
+  room_name_2: Dining
+  room_name_3: Dining Fan
+  room_name_4: Store
+  icon: mdi:lightbulb
+  ip1: !secret kitchen_ip
+  delay1: 60s
+  control: button              # select button/switch
+  ms_pin: '2'
+  bt_pin1: '5'
+  bt_pin2: '4'
+  bt_pin3: '0'
+  bt_pin4: '15'
+
+<<: 
+  - !include common.yaml
+  - !include wifi.yaml
+  - !include mqtt.yaml
+  - !include binarysensor-kit.yaml
+  - !include switch.yaml

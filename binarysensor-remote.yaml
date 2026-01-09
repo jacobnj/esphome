@@ -1,0 +1,18 @@
+# switches (binary sensor)
+binary_sensor:
+  - platform: gpio
+    <<: !include {file: button-remote.yaml, vars: { bt: 1} }
+  - platform: gpio 
+    <<: !include {file: button-remote.yaml, vars: { bt: 2} }
+  - platform: gpio
+    <<: !include {file: button-remote.yaml, vars: { bt: 3} }
+  - platform: gpio
+    <<: !include {file: button-remote.yaml, vars: { bt: 4} }
+  - platform: gpio
+    <<: !include {file: button-remote.yaml, vars: { bt: 5} }
+  - platform: gpio 
+    <<: !include {file: button-remote.yaml, vars: { bt: 6} }
+  - platform: gpio
+    <<: !include {file: button-remote.yaml, vars: { bt: 7} }
+  - platform: gpio
+    <<: !include {file: button-remote.yaml, vars: { bt: 8} }

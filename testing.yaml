@@ -1,0 +1,30 @@
+esphome:
+  name: testing
+  friendly_name: testing
+
+bk72xx:
+  board: cb3s
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: "idVyiTn49A5xEyiJcPyidvmylzhvXLLm4SCr4fsClp8="
+
+ota:
+  - platform: esphome
+    password: "d76d81b0f71be7cda9d402d1cabd1070"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Testing Fallback Hotspot"
+    password: "dl4bW8HKKOgF"
+
+captive_portal:
+    

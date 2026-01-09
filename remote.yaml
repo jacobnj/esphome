@@ -1,0 +1,47 @@
+substitutions:
+  devicename: remote
+  friendly_name: Remote
+  r_n: rem1
+
+  switch1: Courtyard
+  switch2: Bathroom
+  switch3: Hallway
+  switch4: Kitchen
+  switch5: Dining
+  switch6: Store
+  switch7: Living_Light2
+  switch8: Varanda
+  
+  icon: mdi:lightbulb
+  ip1: "192.168.2.30"
+
+  bt_pin1: '5'  
+  bt_pin2: '4'
+  bt_pin3: '0'
+  bt_pin4: '15'
+  bt_pin5: '16'
+  bt_pin6: '14'
+  bt_pin7: '12'
+  bt_pin8: '13'
+  
+  entity1: "switch.hallway_courtyard"
+  entity2: "switch.hallway_bathroom"
+  entity3: "switch.hallway_hallway"
+  entity4: "switch.kitchen_kitchen"
+  entity5: "switch.kitchen_dining"
+  entity6: "switch.kitchen_store"
+  entity7: "switch.living_light_2"
+  entity8: "switch.living_varanda"
+
+
+<<: !include common.yaml
+<<: !include wifi.yaml
+
+switch:
+  - platform: template
+    name: ${friendly_name} Control
+    id: ${r_n}_control_switch
+    optimistic: true
+
+<<: !include mqtt.yaml
+<<: !include binarysensor-remote.yaml

@@ -1,0 +1,14 @@
+esp32_touch:
+  setup_mode: false
+
+binary_sensor:
+  - platform: esp32_touch
+    pin: GPIO12
+    name: "Door-switch"
+    threshold: 1000
+
+esp32_camera_web_server:
+  - port: 8080
+    mode: stream
+  - port: 8081
+    mode: snapshot

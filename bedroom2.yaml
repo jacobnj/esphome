@@ -1,0 +1,25 @@
+substitutions:
+  devicename: "bedroom2"
+  friendly_name: Bedroom1
+  r_n: bed
+  room_name_1: tube1
+  room_name_2: tube2
+  room_name_3: fan
+  room_name_4: plugpoint
+  icon: mdi:lightbulb
+  ip1: !secret bedroom1_ip
+  delay1: 45s
+#  control: button
+  ms_pin: '2'
+#  bt_pin1: '5'
+#  bt_pin2: '4'
+#  bt_pin3: '0'
+#  bt_pin4: '15'
+
+<<: 
+  - !include common.yaml
+#  - !include binarysensor-liv.yaml
+  - !include motionsensor.yaml
+  - !include switch.yaml
+  - !include wifi.yaml
+  - !include mqtt.yaml

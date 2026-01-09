@@ -1,0 +1,31 @@
+mqtt:
+  broker: !secret mqtt_ip
+  username: !secret mqtt_user
+  password: !secret mqtt_password
+  client_id: ${devicename}
+  discovery: true
+  reboot_timeout: 0s
+  birth_message:
+    topic: esp/${devicename}
+    payload: 'Booting ESP8266'
+  will_message:
+    topic: esp/${devicename}
+    payload: 'Shutdown ESP8266'
+#mqtt:
+  on_message:
+    - topic: ${devicename}/switch/${room_name_1}/command'
+      qos: 0
+      then:
+        - switch.toggle: ${r_n}_relay1
+    - topic: ${devicename}/switch/${room_name_2}/command'
+      qos: 0
+      then:
+        - switch.toggle: ${r_n}_relay2
+    - topic: ${devicename}/switch/${room_name_3}/command'
+      qos: 0
+      then:
+        - switch.toggle: ${r_n}_relay3
+    - topic: ${devicename}/switch/${room_name_4}/command'
+      qos: 0
+      then:
+        - switch.toggle: ${r_n}_relay4

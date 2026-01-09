@@ -1,0 +1,13 @@
+switch:
+  - platform: gpio
+    <<: !include {file: switch-def.yaml, vars: {relay: 1, pin: 16}}
+  - platform: gpio
+    <<: !include {file: switch-def.yaml, vars: {relay: 2, pin: 14}}  
+  - platform: gpio
+    <<: !include {file: switch-def.yaml, vars: {relay: 3, pin: 12}}  
+  - platform: gpio
+    <<: !include {file: switch-def.yaml, vars: {relay: 4, pin: 13}}  
+  - platform: template
+    name: ${friendly_name} Control
+    id: ${r_n}_control_switch
+    optimistic: true

@@ -1,0 +1,9 @@
+text_sensor:
+  - platform: mqtt_subscribe
+    name: "MQTT Connection"
+    id: ${r_n}_mqtt
+    topic: ${devicename}/status
+    on_raw_value:
+      then:
+        - lambda: |-
+            ESP_LOGD("main", " %s", x.c_str());

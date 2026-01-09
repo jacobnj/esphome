@@ -1,0 +1,10 @@
+  id: ${switch${bt}}
+  pin: 
+    number: ${bt_pin${bt}}
+    mode: INPUT
+    inverted: True
+  on_press:
+    - homeassistant.service:
+        service: switch.toggle
+        data:
+          entity_id: ${entity${bt}}

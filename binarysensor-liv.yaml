@@ -1,0 +1,44 @@
+binary_sensor:
+# Motion sensor      
+  - platform: gpio
+    id: ${r_n}_motion
+    pin: ${ms_pin}
+    name: '${friendly_name} Motion Sensor'
+    device_class: motion
+    on_press:
+        - if:
+            condition:
+              and:
+                - switch.is_on: ${r_n}_control_switch
+                - switch.is_off: ${r_n}_relay1
+                - switch.is_off: ${r_n}_relay2
+            then:
+              - delay: 10ms
+              - switch.turn_on: ${r_n}_relay1
+              - delay: ${delay1}
+              - switch.turn_off: ${r_n}_relay1
+              - delay: 10s
+
+# switches (binary sensor)
+  - platform: gpio
+    <<: !include {file: button.yaml, vars: { bt: 1 , pin: $bt_pin1 } }
+  - platform: gpio 
+    <<: !include {file: button.yaml, vars: { bt: 2 , pin: $bt_pin2 } }
+  - platform: gpio
+#    id: ${r_n}_button3
+#    pin: 
+#      number: $bt_pin3
+#      mode:
+#        input: true
+#      inverted: true
+#    internal: true      
+#    filters:
+#      - delayed_on: 100ms
+#      - delayed_off: 100ms        
+#    on_press:
+#      then:
+#        - switch.toggle: ${r_n}_relay3
+    <<: !include {file: button.yaml, vars: { bt: 3 , pin: $bt_pin3 } }
+  - platform: gpio
+    <<: !include {file: button.yaml, vars: { bt: 4 , pin: $bt_pin4 } }
+

@@ -1,0 +1,83 @@
+binary_sensor:
+# Motion sensor      
+  - platform: gpio
+    id: ${r_n}_motion
+    pin: 0
+    name: '${friendly_name} Motion Sensor'
+    device_class: motion
+    on_press:
+      if:
+        condition:
+          - switch.is_on: ${r_n}_control_switch
+          - switch.is_off: ${r_n}_relay2
+        then:
+          - switch.turn_on: ${r_n}_relay2
+          - delay: $delay1
+          - switch.turn_off: ${r_n}_relay2
+          - delay: 1s
+#---------------------------------------#
+# Pin number used for motion sensor : GPIO0
+# Pin numbers used for Switch: 5, 4, 2, 15
+#---------------------------------------#
+
+# switches (binary sensor)
+  - platform: gpio
+    id: ${r_n}_button1
+    pin:
+      number: 5
+      inverted: false
+      mode:
+        input: true
+    filters:
+      - delayed_off: 10ms
+    on_press:
+      then:
+        - switch.turn_on: ${r_n}_relay1
+    on_release:
+      then:
+        - switch.turn_off: ${r_n}_relay1  
+  - platform: gpio
+    id: ${r_n}_button2
+    pin: 
+      number: 4
+      inverted: false 
+      mode:
+        input: true
+    filters:
+      - delayed_off: 10ms        
+    on_press:
+      then:
+        - switch.turn_on: ${r_n}_relay2
+    on_release:
+      then:
+        - switch.turn_off: ${r_n}_relay2
+  - platform: gpio
+    id: ${r_n}_button3  
+    pin: 
+      number: 2
+      inverted: true
+      mode:
+        input: true
+    filters:
+      - delayed_off: 10ms        
+    on_press:
+      then:
+        - switch.turn_on: ${r_n}_relay3
+    on_release:
+      then:
+        - switch.turn_off: ${r_n}_relay3
+  - platform: gpio
+    id: ${r_n}_button4  
+    pin:
+      number: 15
+      inverted: false
+      mode:
+        input: true
+    filters:
+      - delayed_off: 10ms        
+    on_press:
+      then:
+        - switch.turn_on: ${r_n}_relay4
+    on_release:
+      then:
+        - switch.turn_off: ${r_n}_relay4

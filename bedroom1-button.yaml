@@ -1,0 +1,144 @@
+substitutions:
+  devicename: bedroom1-button
+  device_control: bedroom1
+  friendly_name: Bedroom1 Button
+  r_n: bed1_but
+  dev_1: tube1
+  dev_2: tube2
+  dev_3: fan
+  dev_4: jbl
+  icon: mdi:lightbulb
+  ip1: !secret bedroom1_button_ip
+
+<<:
+  - !include common.yaml
+  - !include wifi.yaml
+
+mqtt:
+  broker: !secret mqtt_ip
+  username: !secret mqtt_user
+  password: !secret mqtt_password
+  client_id: ${devicename}
+  discovery: true
+  reboot_timeout: 0s
+  birth_message:
+    topic: esp/${devicename}
+    payload: 'Booting Bedroom1'
+  will_message:
+    topic: esp/${devicename}
+    payload: 'Shutdown Bedroom1'
+
+text_sensor:
+  - platform: mqtt_subscribe
+    name: $dev_1
+    id: sensor_1
+    topic: ${device_control}/switch/${dev_1}/state
+  - platform: mqtt_subscribe
+    name: $dev_2
+    id: sensor_2
+    topic: ${device_control}/switch/${dev_2}/state
+  - platform: mqtt_subscribe
+    name: $dev_3
+    id: sensor_3
+    topic: ${device_control}/switch/${dev_3}/state
+  - platform: mqtt_subscribe
+    name: $dev_4
+    id: sensor_4
+    topic: ${device_control}/switch/${dev_4}/state
+
+binary_sensor:
+  - platform: gpio
+    filters:
+      - delayed_on: 100ms
+      - delayed_off: 100ms
+    id: ${dev_1}
+    pin: 
+      number: 16
+      mode:
+        input: true
+# please avoid on-press when on_click is to be used
+#--------------------------------------------------
+#    on_press:
+#      then:
+#        - mqtt.publish:
+#            topic: ${device_control}/switch/${dev_1}/command
+#            payload: !lambda |-
+#              return id(sensor_1).state == "ON"? "OFF" : "ON";
+    on_click:
+    - min_length: 1000ms
+      max_length: 3000ms
+      then:
+        - mqtt.publish:
+            topic: ${device_control}/switch/${dev_1}/command
+            payload: "OFF"
+        - mqtt.publish:
+            topic: ${device_control}/switch/${dev_2}/command
+            payload: "OFF"
+        - mqtt.publish:
+            topic: ${device_control}/switch/${dev_3}/command
+            payload: "OFF"
+        - mqtt.publish:
+            topic: ${device_control}/switch/${dev_4}/command
+            payload: "OFF"                    
+    - min_length: 50ms
+      max_length: 350ms
+      then:
+        - mqtt.publish:
+            topic: ${device_control}/switch/${dev_1}/command
+            payload: !lambda |-
+              return id(sensor_1).state == "ON"? "OFF" : "ON";
+  - platform: gpio
+    filters:
+      - delayed_on: 100ms
+      - delayed_off: 100ms
+    id: ${dev_2}
+    pin: 
+      number: 14
+      mode:
+        input: true
+    internal: true      
+    on_press:
+      then:
+        - mqtt.publish:
+            topic: ${device_control}/switch/${dev_2}/command
+            payload: !lambda |-
+              return id(sensor_2).state == "ON"? "OFF" : "ON";
+
+  - platform: gpio
+    filters:
+      - delayed_on: 100ms
+      - delayed_off: 100ms
+    id: ${dev_3}
+    pin: 
+      number: 12
+      mode:
+        input: true
+    internal: true      
+    on_press:
+      then:
+        - mqtt.publish:
+            topic: ${device_control}/switch/${dev_3}/command
+            payload: !lambda |-
+              return id(sensor_3).state == "ON"? "OFF" : "ON";
+  - platform: gpio
+    filters:
+      - delayed_on: 100ms
+      - delayed_off: 100ms
+    id: ${dev_4}
+    pin: 
+      number: 13
+      mode:
+        input: true
+    internal: true      
+    on_press:
+      then:
+        - mqtt.publish:
+            topic: ${device_control}/switch/${dev_4}/command
+            payload: !lambda |-
+              return id(sensor_4).state == "ON"? "OFF" : "ON";
+
+switch:
+  - platform: template
+    name: ${friendly_name} Control
+    id: ${r_n}_control_switch
+    optimistic: true

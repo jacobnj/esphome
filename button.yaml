@@ -1,0 +1,12 @@
+  id: ${r_n}_button${bt}
+  pin: 
+    number: ${pin}
+    mode:
+      input: true
+  internal: true      
+  filters:
+    - delayed_on: 100ms
+    - delayed_off: 100ms        
+  on_press:
+    then:
+      - switch.toggle: ${r_n}_relay${bt}

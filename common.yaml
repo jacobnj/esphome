@@ -1,0 +1,26 @@
+esphome:
+  name: ${devicename}                 # hostname & entity_id
+  friendly_name: ${friendly_name}     # Displayed in HA frontend
+
+esp8266:
+  board: esp12e
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  reboot_timeout: 0s
+ota:
+  - platform: esphome
+    password: !secret ota_password
+    
+web_server:
+  port: 80
+  local: true
+
+captive_portal:
+
+time:
+  - platform: homeassistant
+    id: homeassistant_time

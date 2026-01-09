@@ -1,0 +1,8 @@
+    id: ${r_n}_relay${relay}
+    pin:
+      number: ${pin}
+      mode: OUTPUT
+    name: ${room_name_${relay}}
+    inverted: true
+    icon: ${icon}
+    restore_mode: DISABLED
